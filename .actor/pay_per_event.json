@@ -1,0 +1,7 @@
+{
+  "endpoint-audited": {
+    "eventTitle": "Endpoint Audited",
+    "eventDescription": "Charged per audited public API, webhook, or web endpoint URL (TLS certificate expiry & SAN check, DNS lookup, redirect chain analysis, CORS preflight check, security headers A+ to F grade, latency, and < 2 KB diagnostic JSON). SSRF-blocked inputs are never charged.",
+    "eventPriceUsd": 0.01
+  }
+}
