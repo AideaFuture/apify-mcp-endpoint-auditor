@@ -1,0 +1,102 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "url": { "type": "string", "description": "Original input URL." },
+      "finalUrl": { "type": "string", "description": "Final resolved URL after redirects." },
+      "statusCode": { "type": "integer", "description": "Final HTTP status code (0 if blocked or unreachable)." },
+      "latencyMs": { "type": "integer", "description": "End-to-end HTTP probe latency in milliseconds." },
+      "redirectChain": {
+        "type": "array",
+        "description": "Ordered list of redirects followed.",
+        "items": {
+          "type": "object",
+          "properties": {
+            "from": { "type": "string" },
+            "to": { "type": "string" },
+            "statusCode": { "type": "integer" }
+          }
+        }
+      },
+      "tls": {
+        "type": ["object", "null"],
+        "properties": {
+          "valid": { "type": "boolean" },
+          "issuer": { "type": "string" },
+          "subject": { "type": "string" },
+          "validTo": { "type": "string" },
+          "daysUntilExpiry": { "type": ["integer", "null"] },
+          "protocol": { "type": "string" },
+          "cipher": { "type": "string" }
+        }
+      },
+      "dns": {
+        "type": ["object", "null"],
+        "properties": {
+          "aRecords": { "type": "array", "items": { "type": "string" } },
+          "aaaaRecords": { "type": "array", "items": { "type": "string" } },
+          "resolvedInMs": { "type": "integer" }
+        }
+      },
+      "cors": {
+        "type": ["object", "null"],
+        "properties": {
+          "allowOrigin": { "type": ["string", "null"] },
+          "allowMethods": { "type": ["string", "null"] },
+          "allowHeaders": { "type": ["string", "null"] },
+          "credentialsAllowed": { "type": "boolean" },
+          "corsReady": { "type": "boolean" }
+        }
+      },
+      "securityHeaders": {
+        "type": ["object", "null"],
+        "properties": {
+          "hsts": { "type": ["string", "null"] },
+          "csp": { "type": ["string", "null"] },
+          "xFrameOptions": { "type": ["string", "null"] },
+          "xContentTypeOptions": { "type": ["string", "null"] },
+          "referrerPolicy": { "type": ["string", "null"] },
+          "grade": { "type": "string" }
+        }
+      },
+      "jsonReady": { "type": ["boolean", "null"] },
+      "healthScore": { "type": "integer", "description": "Composite endpoint health score from 0 to 100." },
+      "issues": { "type": "array", "items": { "type": "string" } },
+      "recommendedFixes": { "type": "array", "items": { "type": "string" } },
+      "auditedAt": { "type": "string" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Endpoint Audit Summary",
+      "transformation": {
+        "fields": [
+          "url",
+          "finalUrl",
+          "statusCode",
+          "latencyMs",
+          "healthScore",
+          "securityHeaders.grade",
+          "tls.daysUntilExpiry",
+          "cors.corsReady",
+          "issues"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "url": { "label": "URL", "format": "link" },
+          "finalUrl": { "label": "Final URL", "format": "text" },
+          "statusCode": { "label": "Status", "format": "number" },
+          "latencyMs": { "label": "Latency (ms)", "format": "number" },
+          "healthScore": { "label": "Score", "format": "number" },
+          "securityHeaders.grade": { "label": "Sec Grade", "format": "text" },
+          "tls.daysUntilExpiry": { "label": "TLS Days Left", "format": "number" },
+          "cors.corsReady": { "label": "CORS Ready", "format": "boolean" },
+          "issues": { "label": "Issues", "format": "array" }
+        }
+      }
+    }
+  }
+}
