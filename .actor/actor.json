@@ -1,0 +1,23 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-endpoint-auditor",
+  "title": "MCP API, Webhook, SSL & Security-Header Auditor",
+  "description": "Sub-second pure Node.js pre-flight auditor for AI coding agents and DevOps workflows. Audits TLS expiry/SAN, DNS, redirects, CORS preflight, HSTS/CSP/X-Frame-Options grading (A+ to F), latency, and JSON/OpenAPI health with strict SSRF protection. Returns crisp < 2 KB diagnostic JSON per URL.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-start"
+  },
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "MCP_SERVERS",
+    "AUTOMATION"
+  ],
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 512
+}
