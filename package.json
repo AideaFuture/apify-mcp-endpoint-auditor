@@ -1,0 +1,32 @@
+{
+  "name": "apify-mcp-endpoint-auditor",
+  "version": "1.0.0",
+  "description": "Sub-second pure Node.js Apify Actor & MCP tool that audits APIs, webhooks, TLS certificates, DNS, redirect chains, CORS preflight, and security headers with strict SSRF protection.",
+  "type": "module",
+  "main": "src/main.mjs",
+  "license": "MIT",
+  "keywords": [
+    "apify",
+    "mcp",
+    "api-audit",
+    "webhook",
+    "tls",
+    "ssl",
+    "security-headers",
+    "cors",
+    "dns",
+    "ssrf"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node src/main.mjs",
+    "start:local": "node src/main.mjs --local",
+    "test": "node --test test/endpoint-auditor.test.mjs",
+    "check": "node --check src/ssrf-guard.mjs && node --check src/header-scorer.mjs && node --check src/auditor.mjs && node --check src/main.mjs && node --check test/endpoint-auditor.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}
