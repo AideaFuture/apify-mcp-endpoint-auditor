@@ -1,0 +1,90 @@
+{
+  "title": "MCP API, Webhook, SSL & Security-Header Auditor Input",
+  "description": "Provide one or more public HTTP/HTTPS API, webhook, or web endpoint URLs to audit. Private IPs, loopback addresses, and cloud metadata endpoints are strictly blocked by the built-in SSRF guard.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Endpoint URLs to Audit",
+      "type": "array",
+      "description": "List of public HTTP/HTTPS URLs to verify (e.g., API bases, webhook receivers, or freshly deployed staging URLs).",
+      "editor": "stringList",
+      "prefill": [
+        "https://api.github.com"
+      ],
+      "default": [
+        "https://api.github.com"
+      ],
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "timeoutMs": {
+      "title": "Per-Request Timeout (ms)",
+      "type": "integer",
+      "description": "Timeout applied to DNS, TLS handshake, HTTP GET, and CORS OPTIONS probes.",
+      "default": 8000,
+      "minimum": 1000,
+      "maximum": 30000
+    },
+    "maxRedirects": {
+      "title": "Max Redirect Hops",
+      "type": "integer",
+      "description": "Maximum number of HTTP redirects to follow manually (each hop is re-validated against SSRF rules).",
+      "default": 5,
+      "minimum": 0,
+      "maximum": 15
+    },
+    "checkCors": {
+      "title": "Run CORS Preflight Check",
+      "type": "boolean",
+      "description": "Send an HTTP OPTIONS preflight probe and inspect Access-Control-* response headers.",
+      "default": true
+    },
+    "corsOrigin": {
+      "title": "CORS Probe Origin",
+      "type": "string",
+      "description": "Origin header sent during CORS preflight verification.",
+      "editor": "textfield",
+      "default": "https://app.example.com"
+    },
+    "checkDns": {
+      "title": "Include DNS Records",
+      "type": "boolean",
+      "description": "Resolve and return IPv4 (A) and IPv6 (AAAA) records with resolution timing.",
+      "default": true
+    },
+    "checkTls": {
+      "title": "Inspect TLS Certificate",
+      "type": "boolean",
+      "description": "Inspect HTTPS peer certificate issuer, subject, expiry date, SAN validity, protocol, and cipher.",
+      "default": true
+    },
+    "checkJsonHealth": {
+      "title": "Check JSON / OpenAPI Responsiveness",
+      "type": "boolean",
+      "description": "Read up to 16 KB of JSON responses to confirm valid syntax and detect OpenAPI/Swagger specs.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Maximum number of endpoint audits executed in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "userAgent": {
+      "title": "Custom User-Agent",
+      "type": "string",
+      "description": "User-Agent header sent on HTTP audit requests.",
+      "editor": "textfield",
+      "default": "ApifyMCPEndpointAuditor/1.0"
+    }
+  },
+  "required": [
+    "urls"
+  ]
+}
